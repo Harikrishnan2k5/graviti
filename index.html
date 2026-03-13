@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GRAVITI | The Future of Modern Living</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --navy: #0A0F1E;
+            --off-white: #F5F0E8;
+            --gold: #C9A84C;
+            --slate: #8A9BB0;
+            --font-heading: 'Cormorant Garamond', serif;
+            --font-body: 'DM Sans', sans-serif;
+            --trans-fast: 0.3s ease;
+            --trans-slow: 0.5s ease;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        html { scroll-behavior: smooth; }
+        
+        body {
+            font-family: var(--font-body);
+            color: var(--off-white);
+            background-color: var(--navy);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, h6 { font-family: var(--font-heading); font-weight: 400; }
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+        
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 40px; }
+        .section-padding { padding: 120px 0; }
+        
+        .section-title { 
+            font-size: 3.5rem; 
+            color: var(--off-white); 
+            margin-bottom: 15px; 
+            text-align: center; 
+        }
+        
+        .section-subtitle {
+            text-align: center;
+            color: var(--gold);
+            font-size: 1.1rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 60px;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 14px 28px;
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: var(--trans-fast);
+            cursor: pointer;
+            background: transparent;
+        }
+        
+        .btn:hover { background: var(--gold); color: var(--navy); }
+        .btn-solid { background: var(--gold); color: var(--navy); }
+        .btn-solid:hover { background: transparent; color: var(--gold); }
+
+        /* Navbar */
+        #navbar {
+            position: fixed; width: 100%; top: 0; left: 0; z-index: 1000;
+            padding: 25px 0; transition: var(--trans-slow); background: transparent;
+        }
+        #navbar.scrolled { background: var(--navy); padding: 15px 0; box-shadow: 0 4px 30px rgba(0,0,0,0.8); border-bottom: 1px solid rgba(255,255,255,0.05); }
+        .nav-container { display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-family: var(--font-heading); font-size: 2.2rem; font-weight: 700; color: var(--gold); letter-spacing: 3px; text-transform: uppercase; }
+        .nav-links { display: flex; gap: 40px; align-items: center; }
+        .nav-links a { font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; transition: var(--trans-fast); font-weight: 500;}
+        .nav-links a:hover { color: var(--gold); }
+        .hamburger { display: none; font-size: 1.5rem; color: var(--gold); cursor: pointer; border: none; background: transparent; }
+
+        @media (max-width: 900px) {
+            .nav-links { display: none; flex-direction: column; position: absolute; top: 100%; left: 0; width: 100%; background: var(--navy); padding: 30px; text-align: center; gap: 20px; border-bottom: 1px solid rgba(255,255,255,0.05); }
+            .nav-links.active { display: flex; }
+            .hamburger { display: block; }
+        }
+
+        /* Hero Section */
+        #hero {
+            height: 100vh; min-height: 600px;
+            display: flex; align-items: center; justify-content: center;
+            text-align: center; position: relative;
+            background: linear-gradient(135deg, #0A0F1E, #111A30, #0A0F1E);
+            background-size: 200% 200%;
+            animation: gradientBG 15s ease infinite;
+            overflow: hidden;
+            padding-top: 80px;
+        }
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .hero-content { position: relative; z-index: 2; max-width: 900px; padding: 0 20px; }
+        .hero-title { font-size: 5.5rem; line-height: 1.1; margin-bottom: 25px; color: var(--off-white); }
+        .hero-subtitle { font-size: 1.3rem; color: var(--slate); margin-bottom: 50px; font-weight: 300; }
+        .hero-btns { display: flex; gap: 20px; justify-content: center; }
+        
+        .cityscape {
+            position: absolute; bottom: 0; left: 0; width: 100%; height: 40%;
+            background: 
+                linear-gradient(to top, rgba(10, 15, 30, 1), rgba(10, 15, 30, 0)),
+                url('data:image/svg+xml;utf8,<svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><path d="M0,100 L0,70 L5,70 L5,50 L12,50 L12,80 L18,80 L18,30 L28,30 L28,60 L35,60 L35,20 L48,20 L48,55 L55,55 L55,10 L70,10 L70,90 L78,90 L78,40 L90,40 L90,100 Z" fill="%231a2538"/></svg>');
+            background-repeat: repeat-x;
+            background-size: contain;
+            background-position: bottom;
+            opacity: 0.6;
+            z-index: 1;
+        }
+
+        /* Particles */
+        .particle {
+            position: absolute;
+            background: rgba(201, 168, 76, 0.2);
+            border-radius: 50%;
+            pointer-events: none;
+            animation: float 10s infinite ease-in-out;
+            z-index: 1;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0) scale(1); opacity: 0.2; }
+            50% { transform: translateY(-30px) scale(1.2); opacity: 0.5; }
+        }
+
+        /* About Section */
+        #about { background-color: var(--navy); }
+        .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+        .about-text h2 { font-size: 3.5rem; margin-bottom: 20px; color: var(--off-white); }
+        .about-text .gold-text { color: var(--gold); }
+        .about-text p { color: var(--slate); margin-bottom: 25px; font-size: 1.1rem; font-weight: 300; }
+        .about-image {
+            position: relative; height: 500px;
+            background: linear-gradient(135deg, #111a2f, #0a0f1e);
+            border: 1px solid var(--gold);
+        }
+        .about-image::before {
+            content: ''; position: absolute; top: -15px; left: -15px; right: 15px; bottom: 15px;
+            border: 1px solid rgba(201,168,76,0.3); z-index: 0; pointer-events: none;
+        }
+        .abstract-building {
+            position: absolute; bottom: 0; left: 50%; transform: translateX(-50%);
+            width: 50%; height: 75%;
+            background: linear-gradient(to top, rgba(201,168,76,0.15) 0%, transparent 100%);
+            border-top: 1px solid rgba(201,168,76,0.5);
+            border-left: 1px solid rgba(201,168,76,0.5);
+            border-right: 1px solid rgba(201,168,76,0.5);
+            z-index: 1;
+            clip-path: polygon(0 100%, 0 20%, 30% 20%, 30% 0, 70% 0, 70% 40%, 100% 40%, 100% 100%);
+        }
+        .abstract-shape {
+            position: absolute; top: 10%; right: 10%; width: 100px; height: 100px;
+            border: 1px solid rgba(201,168,76,0.4); border-radius: 50%;
+        }
+
+        /* Services */
+        #services { background-color: #0d1326; border-top: 1px solid rgba(255,255,255,0.03); border-bottom: 1px solid rgba(255,255,255,0.03); }
+        .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .service-card {
+            background: var(--navy); padding: 50px 30px; text-align: center;
+            border: 1px solid rgba(255,255,255,0.05); transition: var(--trans-slow);
+            position: relative; overflow: hidden;
+        }
+        .service-card::after {
+            content: ''; position: absolute; bottom: 0; left: 0; width: 100%; height: 3px;
+            background: var(--gold); transform: scaleX(0); transition: var(--trans-slow); transform-origin: left;
+        }
+        .service-card:hover { transform: translateY(-10px); border-color: rgba(201,168,76,0.3); }
+        .service-card:hover::after { transform: scaleX(1); }
+        .service-card i { font-size: 2.5rem; color: var(--gold); margin-bottom: 25px; }
+        .service-card h3 { font-size: 1.4rem; margin-bottom: 15px; }
+        .service-card p { color: var(--slate); font-size: 0.95rem; font-weight: 300; }
+
+        /* Properties */
+        #properties { background-color: var(--navy); }
+        .properties-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 40px; }
+        .property-card {
+            background: #0d1326; border: 1px solid rgba(255,255,255,0.05); overflow: hidden;
+            transition: var(--trans-slow);
+        }
+        .property-card:hover { border-color: var(--gold); transform: translateY(-10px); box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+        .property-img { height: 280px; position: relative; }
+        .img-1 { background: linear-gradient(135deg, #152238 0%, #0d1326 100%); }
+        .img-2 { background: linear-gradient(135deg, #1a2536 0%, #0d1326 100%); }
+        .img-3 { background: linear-gradient(135deg, #121c2e 0%, #0d1326 100%); }
+        .property-tag { position: absolute; top: 20px; right: 20px; background: var(--gold); color: var(--navy); padding: 5px 15px; font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; }
+        .property-content { padding: 40px 30px; }
+        .property-title { font-size: 2rem; margin-bottom: 10px; }
+        .property-location { color: var(--slate); font-size: 0.9rem; margin-bottom: 20px; display: flex; align-items: center; gap: 8px; text-transform: uppercase; letter-spacing: 1px;}
+        .property-price { color: var(--gold); font-size: 1.8rem; font-family: var(--font-heading); margin-bottom: 20px; display: block; }
+        .property-desc { color: var(--slate); font-size: 0.95rem; font-weight: 300; margin-bottom: 30px; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 20px; }
+        .property-meta { display: flex; justify-content: space-between; align-items: center; }
+
+        /* Vision */
+        #vision { background: #080c17; border-top: 1px solid rgba(255,255,255,0.05); border-bottom: 1px solid rgba(255,255,255,0.05); position: relative; overflow: hidden; }
+        .vision-flex { display: flex; align-items: center; gap: 80px; flex-wrap: wrap; position: relative; z-index: 2; }
+        .vision-text { flex: 1.5; min-width: 300px; }
+        .vision-text h2 { font-size: 4rem; line-height: 1.1; margin-bottom: 30px; color: var(--off-white); text-align: left; }
+        .vision-text p { color: var(--slate); font-size: 1.1rem; font-weight: 300; margin-bottom: 20px; }
+        .vision-stat { flex: 1; min-width: 300px; border-left: 2px solid var(--gold); padding-left: 40px; }
+        .vision-stat p { font-size: 2.2rem; line-height: 1.3; color: var(--off-white); font-style: italic; font-family: var(--font-heading); }
+        .vision-stat span { color: var(--gold); }
+        .vision-bg-shape { position: absolute; right: -10%; top: -20%; width: 50%; height: 140%; background: linear-gradient(90deg, transparent, rgba(201,168,76,0.03)); transform: skewX(-20deg); z-index: 1; pointer-events: none; }
+
+        /* Why Choose Us */
+        #features { background-color: var(--navy); }
+        .features-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 30px; }
+        .feature-tile {
+            flex: 1 1 18%; min-width: 180px;
+            background: #0d1326; padding: 40px 20px; text-align: center;
+            border: 1px solid rgba(255,255,255,0.03); transition: var(--trans-slow);
+        }
+        .feature-tile:hover { background: rgba(201,168,76,0.05); border-color: rgba(201,168,76,0.3); transform: translateY(-5px); }
+        .feature-tile i { font-size: 2rem; color: var(--gold); margin-bottom: 20px; }
+        .feature-tile h4 { font-size: 1.2rem; font-family: var(--font-heading); text-transform: uppercase; letter-spacing: 1px; }
+
+        /* Testimonials */
+        #testimonials { background: #0d1326; }
+        .testimonials-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 40px; }
+        .testimonial-card {
+            background: var(--navy); padding: 50px 40px; position: relative;
+            border: 1px solid rgba(255,255,255,0.05); transition: var(--trans-slow);
+        }
+        .testimonial-card:hover { border-color: var(--gold); }
+        .quote-icon { position: absolute; top: 30px; right: 30px; font-size: 3rem; color: rgba(201,168,76,0.1); font-family: var(--font-heading); }
+        .stars { color: var(--gold); font-size: 0.9rem; margin-bottom: 20px; display: flex; gap: 5px; }
+        .testimonial-quote { font-style: italic; color: var(--off-white); margin-bottom: 40px; position: relative; z-index: 2; font-size: 1.1rem; line-height: 1.8; font-weight: 300; }
+        .testimonial-author { display: flex; align-items: center; gap: 20px; }
+        .author-avatar {
+            width: 60px; height: 60px; border-radius: 50%; background: #152238;
+            border: 1px solid rgba(201,168,76,0.5); display: flex; align-items: center; justify-content: center;
+            color: var(--gold); font-family: var(--font-heading); font-size: 1.5rem;
+        }
+        .author-info h4 { font-size: 1.2rem; margin-bottom: 5px; }
+        .author-info p { font-size: 0.85rem; color: var(--slate); text-transform: uppercase; letter-spacing: 1px; }
+
+        /* Stats */
+        #stats { background: var(--gold); color: var(--navy); padding: 80px 0; border-top: 10px solid #a38535; }
+        .stats-grid { display: flex; justify-content: space-around; flex-wrap: wrap; gap: 40px; text-align: center; }
+        .stat-item { padding: 20px; }
+        .stat-item h3 { font-size: 5rem; font-weight: 700; line-height: 1; margin-bottom: 15px; font-family: var(--font-heading); }
+        .stat-item h3 span { font-size: 3rem; }
+        .stat-item p { font-size: 0.9rem; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; }
+
+        /* Contact */
+        #contact { background: var(--navy); }
+        .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: flex-start;}
+        .contact-form { display: flex; flex-direction: column; gap: 20px; }
+        .contact-form input, .contact-form textarea {
+            width: 100%; padding: 18px 20px; background: rgba(255,255,255,0.02);
+            border: 1px solid rgba(255,255,255,0.1); color: var(--off-white);
+            font-family: var(--font-body); transition: var(--trans-fast); font-size: 1rem;
+        }
+        .contact-form input:focus, .contact-form textarea:focus { outline: none; border-color: var(--gold); background: rgba(255,255,255,0.05); }
+        .contact-form textarea { resize: vertical; min-height: 180px; }
+        .contact-details { display: flex; flex-direction: column; gap: 40px; }
+        .detail-item { display: flex; gap: 20px; align-items: flex-start; }
+        .detail-item i { color: var(--gold); font-size: 1.5rem; margin-top: 5px; }
+        .detail-text h4 { font-size: 1.2rem; margin-bottom: 5px; }
+        .detail-text p { color: var(--slate); font-weight: 300; }
+        .map-placeholder {
+            height: 300px; border: 1px solid rgba(201,168,76,0.3);
+            background: linear-gradient(rgba(10, 15, 30, 0.8), rgba(10, 15, 30, 0.8)), repeating-linear-gradient(45deg, #111827, #111827 10px, #1a2235 10px, #1a2235 20px);
+            display: flex; align-items: center; justify-content: center; color: var(--slate);
+            font-family: var(--font-heading); font-size: 1.5rem; letter-spacing: 2px; text-transform: uppercase;
+        }
+
+        /* Footer */
+        footer { background: #05080f; padding: 80px 0 30px; border-top: 1px solid rgba(255,255,255,0.05); }
+        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 50px; margin-bottom: 60px; }
+        .footer-brand .logo { font-size: 2.5rem; display: inline-block; margin-bottom: 20px; }
+        .footer-brand p { color: var(--slate); font-size: 0.95rem; margin-bottom: 30px; font-weight: 300; max-width: 300px; }
+        .social-icons { display: flex; gap: 15px; }
+        .social-icons a { width: 45px; height: 45px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center; transition: var(--trans-fast); color: var(--off-white); }
+        .social-icons a:hover { background: var(--gold); border-color: var(--gold); color: var(--navy); }
+        .footer-links h4 { margin-bottom: 25px; font-size: 1.3rem; color: var(--off-white); }
+        .footer-links ul { display: flex; flex-direction: column; gap: 15px; }
+        .footer-links a { color: var(--slate); transition: var(--trans-fast); font-weight: 300; }
+        .footer-links a:hover { color: var(--gold); padding-left: 5px; }
+        .copyright { text-align: center; color: var(--slate); font-size: 0.9rem; padding-top: 30px; border-top: 1px solid rgba(255,255,255,0.05); font-weight: 300; }
+
+        @media (max-width: 1024px) {
+            .hero-title { font-size: 4rem; }
+            .section-title { font-size: 3rem; }
+            .about-grid, .contact-grid, .vision-flex { grid-template-columns: 1fr; gap: 50px; }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+        }
+        @media (max-width: 768px) {
+            .hero-title { font-size: 3rem; }
+            .hero-btns { flex-direction: column; }
+            .footer-grid { grid-template-columns: 1fr; }
+            .vision-text h2 { font-size: 2.5rem; }
+            .vision-stat p { font-size: 1.5rem; }
+            .stat-item h3 { font-size: 3.5rem; }
+            .section-padding { padding: 80px 0; }
+            .services-grid, .features-grid, .properties-grid, .testimonials-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav id="navbar">
+        <div class="container nav-container">
+            <a href="#" class="logo">Graviti</a>
+            <div class="nav-links">
+                <a href="#hero">Home</a>
+                <a href="#about">About</a>
+                <a href="#properties">Properties</a>
+                <a href="#services">Services</a>
+                <a href="#contact">Contact</a>
+                <a href="#contact" class="btn btn-solid">Get in Touch</a>
+            </div>
+            <button class="hamburger"><i class="fas fa-bars"></i></button>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section id="hero">
+        <!-- CSS Particles -->
+        <div class="particle" style="width: 10px; height: 10px; top: 20%; left: 10%;"></div>
+        <div class="particle" style="width: 15px; height: 15px; top: 60%; left: 80%; animation-delay: 2s;"></div>
+        <div class="particle" style="width: 8px; height: 8px; top: 40%; left: 60%; animation-delay: 4s;"></div>
+        <div class="particle" style="width: 12px; height: 12px; top: 80%; left: 30%; animation-delay: 1s;"></div>
+        <div class="particle" style="width: 20px; height: 20px; top: 30%; left: 85%; animation-delay: 5s;"></div>
+        
+        <div class="cityscape"></div>
+        <div class="container hero-content">
+            <h1 class="hero-title">Building the Future of Modern Living</h1>
+            <p class="hero-subtitle">Elevating lifestyles through visionary architecture, sustainable development, and uncompromised luxury across prime locations globally.</p>
+            <div class="hero-btns">
+                <a href="#properties" class="btn btn-solid">Explore Properties</a>
+                <a href="#contact" class="btn">Schedule a Visit</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section-padding">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-text">
+                    <div class="section-subtitle" style="text-align: left; margin-bottom: 20px;">Who We Are</div>
+                    <h2>Redefining <span class="gold-text">Excellence</span> in Real Estate</h2>
+                    <p>At GRAVITI, we transcend traditional property development to curate lifestyle experiences. With over 15 years of industry leadership, our mission is to deliver architectural masterpieces that seamlessly blend luxury, innovation, and sustainability.</p>
+                    <p>We are pioneers of the modern skyline. Every project is meticulously designed to foster community, elevate aesthetic standards, and stand the test of time, ensuring our discerning clientele experience living at its absolute pinnacle.</p>
+                    <a href="#contact" class="btn" style="margin-top: 20px;">Learn Our Story</a>
+                </div>
+                <div class="about-image">
+                    <div class="abstract-building"></div>
+                    <div class="abstract-shape"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="section-padding">
+        <div class="container">
+            <div class="section-subtitle">Our Expertise</div>
+            <h2 class="section-title">Comprehensive Real Estate Services</h2>
+            <div class="services-grid" style="margin-top: 60px;">
+                <div class="service-card">
+                    <i class="fas fa-building"></i>
+                    <h3>Residential Development</h3>
+                    <p>Crafting luxurious, tech-enabled residential spaces designed for ultimate comfort and modern elegance.</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-city"></i>
+                    <h3>Commercial Development</h3>
+                    <p>Developing robust, state-of-the-art commercial hubs that drive business growth and innovation.</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-chart-line"></i>
+                    <h3>Investment Consulting</h3>
+                    <p>Strategic advisory to maximize returns and identify high-yield property assets globally.</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-key"></i>
+                    <h3>Property Management</h3>
+                    <p>End-to-end bespoke management solutions ensuring asset preservation and seamless tenant experiences.</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-map-marked-alt"></i>
+                    <h3>Land Development</h3>
+                    <p>Transforming untapped landscapes into strategic, sustainable, and valuable master-planned communities.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Properties -->
+    <section id="properties" class="section-padding">
+        <div class="container">
+            <div class="section-subtitle">Curated Portfolio</div>
+            <h2 class="section-title">Featured Properties</h2>
+            <div class="properties-grid" style="margin-top: 60px;">
+                <!-- Property 1 -->
+                <div class="property-card">
+                    <div class="property-img img-1">
+                        <span class="property-tag">For Sale</span>
+                    </div>
+                    <div class="property-content">
+                        <h3 class="property-title">The Obsidian Tower</h3>
+                        <p class="property-location"><i class="fas fa-map-marker-alt" style="color:var(--gold)"></i> Downtown Metropolis</p>
+                        <span class="property-price">$4.2M</span>
+                        <p class="property-desc">Ultra-luxury penthouse featuring panoramic skyline views, smart home integration, and private infinity pool.</p>
+                        <div class="property-meta">
+                            <a href="#" class="btn btn-solid" style="padding: 10px 20px; font-size: 0.8rem;">View Details</a>
+                            <span style="color: var(--slate); font-size: 0.9rem;"><i class="fas fa-bed"></i> 4 &nbsp;&nbsp; <i class="fas fa-bath"></i> 4.5</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Property 2 -->
+                <div class="property-card">
+                    <div class="property-img img-2">
+                        <span class="property-tag">For Sale</span>
+                    </div>
+                    <div class="property-content">
+                        <h3 class="property-title">Aura Residences</h3>
+                        <p class="property-location"><i class="fas fa-map-marker-alt" style="color:var(--gold)"></i> Coastal Riviera</p>
+                        <span class="property-price">$2.8M</span>
+                        <p class="property-desc">Eco-conscious beachfront villas with sustainable architecture, private beach access, and lush exotic gardens.</p>
+                        <div class="property-meta">
+                            <a href="#" class="btn btn-solid" style="padding: 10px 20px; font-size: 0.8rem;">View Details</a>
+                            <span style="color: var(--slate); font-size: 0.9rem;"><i class="fas fa-bed"></i> 3 &nbsp;&nbsp; <i class="fas fa-bath"></i> 3</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Property 3 -->
+                <div class="property-card">
+                    <div class="property-img img-3">
+                        <span class="property-tag">Coming Soon</span>
+                    </div>
+                    <div class="property-content">
+                        <h3 class="property-title">Nexus Commercial Park</h3>
+                        <p class="property-location"><i class="fas fa-map-marker-alt" style="color:var(--gold)"></i> Tech Innovation District</p>
+                        <span class="property-price">Upon Request</span>
+                        <p class="property-desc">Next-generation corporate campus offering LEED-certified spaces designed to fuel collaboration and productivity.</p>
+                        <div class="property-meta">
+                            <a href="#" class="btn btn-solid" style="padding: 10px 20px; font-size: 0.8rem;">View Details</a>
+                            <span style="color: var(--slate); font-size: 0.9rem;"><i class="fas fa-vector-square"></i> 100k sq.ft</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Vision / Future -->
+    <section id="vision" class="section-padding">
+        <div class="vision-bg-shape"></div>
+        <div class="container vision-flex">
+            <div class="vision-text">
+                <div class="section-subtitle" style="text-align: left; margin-bottom: 20px;">The Road Ahead</div>
+                <h2>Pioneering the <br>Smart Cities of Tomorrow</h2>
+                <p>We don't just build structures; we architect progress. Our focus heavily leans upon seamlessly weaving green urban development, renewable energy, and eco-friendly construction materials into the fabric of daily life.</p>
+                <p>GRAVITI integrates state-of-the-art smart city infrastructure ensuring safety, hyper-connectivity, and absolute reduction of our carbon footprint.</p>
+                <a href="#about" class="btn" style="margin-top: 20px;">Explore Our Sustainability</a>
+            </div>
+            <div class="vision-stat">
+                <p>"By 2030, <span>100%</span> of our new developments will achieve net-zero carbon emissions, setting a new global standard for responsible luxury."</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section id="features" class="section-padding">
+        <div class="container">
+            <div class="section-subtitle">The GRAVITI Advantage</div>
+            <h2 class="section-title">Why Partner With Us</h2>
+            <div class="features-grid" style="margin-top: 60px;">
+                <div class="feature-tile">
+                    <i class="fas fa-shield-alt"></i>
+                    <h4>Trusted Developers</h4>
+                </div>
+                <div class="feature-tile">
+                    <i class="fas fa-map-pin"></i>
+                    <h4>Prime Locations</h4>
+                </div>
+                <div class="feature-tile">
+                    <i class="fas fa-drafting-compass"></i>
+                    <h4>Innovative Architecture</h4>
+                </div>
+                <div class="feature-tile">
+                    <i class="fas fa-handshake"></i>
+                    <h4>Transparent Process</h4>
+                </div>
+                <div class="feature-tile">
+                    <i class="fas fa-gem"></i>
+                    <h4>Unmatched Quality</h4>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section id="testimonials" class="section-padding">
+        <div class="container">
+            <div class="section-subtitle">Client Success</div>
+            <h2 class="section-title">Words of Trust</h2>
+            <div class="testimonials-grid" style="margin-top: 60px;">
+                <div class="testimonial-card">
+                    <div class="quote-icon">"</div>
+                    <div class="stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-quote">"Investing with GRAVITI was the most seamless and transparent real estate experience I've had. The attention to detail in their build quality is simply phenomenal. A true benchmark in luxury."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">JR</div>
+                        <div class="author-info">
+                            <h4>Jameson Reed</h4>
+                            <p>Private Investor, New York</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="quote-icon">"</div>
+                    <div class="stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                    </div>
+                    <p class="testimonial-quote">"Their property management suite handles everything. I acquired two commercial lots, and GRAVITI’s bespoke advisory turned it into a highly profitable enterprise within two years."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">EL</div>
+                        <div class="author-info">
+                            <h4>Elena Lin</h4>
+                            <p>CEO, TechForward</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="quote-icon">"</div>
+                    <div class="stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-quote">"Finding our dream home felt effortless. From the smart home integration to the eco-friendly materials, every corner of our Aura Residence screams perfection."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">MH</div>
+                        <div class="author-info">
+                            <h4>Marcus Holloway</h4>
+                            <p>Homeowner, Coastal Riviera</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats -->
+    <section id="stats">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <h3><span class="counter" data-target="15">0</span><span>+</span></h3>
+                    <p>Years Experience</p>
+                </div>
+                <div class="stat-item">
+                    <h3><span class="counter" data-target="120">0</span><span>+</span></h3>
+                    <p>Projects Completed</p>
+                </div>
+                <div class="stat-item">
+                    <h3><span class="counter" data-target="1000">0</span><span>+</span></h3>
+                    <p>Happy Clients</p>
+                </div>
+                <div class="stat-item">
+                    <h3><span class="counter" data-target="25">0</span><span>+</span></h3>
+                    <p>Cities Served</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="section-padding">
+        <div class="container">
+            <div class="section-subtitle">Connect With Us</div>
+            <h2 class="section-title">Let's Discuss Your Future</h2>
+            <div class="contact-grid" style="margin-top: 60px;">
+                <form class="contact-form">
+                    <input type="text" placeholder="Full Name" required>
+                    <input type="email" placeholder="Email Address" required>
+                    <input type="tel" placeholder="Phone Number" required>
+                    <textarea placeholder="Your Message" required></textarea>
+                    <button type="submit" class="btn btn-solid" style="border: none; padding: 18px; font-weight: 700; width: fit-content;">Send Message</button>
+                </form>
+                <div class="contact-details">
+                    <div class="detail-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div class="detail-text">
+                            <h4>Corporate Headquarters</h4>
+                            <p>100 Graviti Peak, Downtown Metropolis<br>NY 10001, United States</p>
+                        </div>
+                    </div>
+                    <div class="detail-item">
+                        <i class="fas fa-phone-alt"></i>
+                        <div class="detail-text">
+                            <h4>Phone</h4>
+                            <p>+1 (800) 123-4567<br>Mon-Fri, 9am - 6pm EST</p>
+                        </div>
+                    </div>
+                    <div class="detail-item">
+                        <i class="fas fa-envelope"></i>
+                        <div class="detail-text">
+                            <h4>Email</h4>
+                            <p>invest@graviti.realestate</p>
+                        </div>
+                    </div>
+                    <div class="map-placeholder">
+                        <i class="fas fa-map-marked-alt" style="margin-right: 15px; color: var(--gold);"></i> Map Integration
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="#" class="logo">Graviti</a>
+                    <p>Building the future of modern living. Elevating lifestyles through visionary architecture and uncompromised luxury.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#properties">Portfolio</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Properties</h4>
+                    <ul>
+                        <li><a href="#">Residential</a></li>
+                        <li><a href="#">Commercial</a></li>
+                        <li><a href="#">Off-Plan</a></li>
+                        <li><a href="#">Rentals</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Cookie Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2026 GRAVITI Real Estate Developers. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Sticky Navbar
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Mobile Menu
+        const hamburger = document.querySelector('.hamburger');
+        const navLinks = document.querySelector('.nav-links');
+        const navItems = document.querySelectorAll('.nav-links a');
+        
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        navItems.forEach(item => {
+            item.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+            });
+        });
+
+        // Counter Animation with Intersection Observer
+        const counters = document.querySelectorAll('.counter');
+        const speed = 40; // The lower the slower
+
+        const animateCounters = (entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const counter = entry.target;
+                    const target = +counter.getAttribute('data-target');
+                    
+                    const updateCount = () => {
+                        const count = +counter.innerText;
+                        const inc = target / speed;
+                        
+                        if (count < target) {
+                            counter.innerText = Math.ceil(count + inc);
+                            setTimeout(updateCount, 40);
+                        } else {
+                            counter.innerText = target;
+                        }
+                    };
+                    
+                    updateCount();
+                    observer.unobserve(counter);
+                }
+            });
+        };
+
+        const counterObserver = new IntersectionObserver(animateCounters, { threshold: 0.5 });
+        counters.forEach(counter => {
+            counterObserver.observe(counter);
+        });
+    </script>
+</body>
+</html>

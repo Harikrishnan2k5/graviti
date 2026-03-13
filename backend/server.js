@@ -286,3 +286,5 @@ app.put('/api/admin/lands/:id/verify', (req, res) => {
 app.listen(PORT, () => {
   console.log(`Land Discovery API running on port ${PORT}`);
 });
+
+module.exports = app;

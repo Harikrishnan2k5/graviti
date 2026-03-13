@@ -51,7 +51,7 @@ function App() {
 
   const fetchLands = async () => {
     try {
-      const res = await fetch('http://localhost:5000/api/lands');
+      const res = await fetch('/api/lands');
       const data = await res.json();
       setLands(data);
     } catch (e) {
